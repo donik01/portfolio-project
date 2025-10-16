@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load uzbektube_tags %}
+
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+
+{% block main %}
+
+<nav>
+    <div class="d-flex ">
+        {% get_categories as categories %}
+        {% for category in categories %}
+        <a href="{{ category.get_absolute_url }}" class="btn btn-black border-light text-light mx-3" style="font-size:15px;">{{ category.title }}</a>
+        {% endfor %}
+
+    </div>
+
+</nav>
+
+<main class="mt-5">
+
+        <div class="row row-cols-1 row-cols-md-4 g-3">
+            {% for content in contents %}
+            {% include 'uzbektube/components/_card.html' %}
+
+            {% endfor %}
+        </div>
+
+</main>
+
+
+{% endblock main %}

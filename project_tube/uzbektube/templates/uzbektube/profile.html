@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load uzbektube_tags %}
+
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+
+{% block main %}
+
+<div class="d-flex justify-content-center">
+
+    <div class="col-8">
+
+        <div class="d-flex">
+
+            <img src="{{ profile.get_profile_photo }}" alt="" height="150px" width="150px" class="rounded-circle">
+
+            <div class="mx-3 profile_info text-light">
+                <h4>{{ profile.name }}</h4>
+                <p>{{ profile.nik_name }}</p>
+
+
+                <p>
+                    <a class="text-light" data-bs-toggle="collapse" href="#collapseExample" role="button"
+                       aria-expanded="false" aria-controls="collapseExample">
+                        Инофрмация о пользоваетле ...
+                    </a>
+                </p>
+                <div class="collapse" id="collapseExample">
+                    <div class="card p-2 bg-black text-light">
+                        <p class="mt-2">Имя:  {{ profile.user.first_name }}</p>
+                        <p class="mt-2">Фамилия:  {{ profile.user.last_name }}</p>
+                        <p class="mt-2">Почта:  {{ profile.user.email }}</p>
+                    </div>
+                </div>
+
+                {% if request.user == profile.user %}
+                <div class="d-flex">
+                    <a href="{% url 'edit_account' %}" class="btn btn-dark">Изменить аккаунт</a>
+                    <a href="{% url 'edit_profile' %}" class="btn btn-dark mx-3">Изменить профиль</a>
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <h4 class="text-light mt-4">Список видео</h4>
+        <hr class="text-light">
+
+         <div class="row row-cols-1 row-cols-md-3 g-3">
+            {% for content in contents %}
+            {% include 'uzbektube/components/_card.html' %}
+
+            {% endfor %}
+        </div>
+
+
+
+
+
+    </div>
+
+</div>
+{% endblock main %}
